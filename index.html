@@ -75,10 +75,11 @@ function block(k,label,x,y,w,px=23,kind='body',placeholder='클릭하여 입력'
 }
 const rowPad=10*scale,rowLine=29*scale,rowMin=49*scale;
 function row(k,label,x,y,w,labelW=130,rule=true,px=21){
- let val=value(k),ls=wrap(val||'클릭하여 입력',w-labelW-8,px),labs=wrap(label,labelW-8,20);
- let n=Math.max(labs.length,ls.length,1),h=Math.max(rowMin,n*rowLine+2*rowPad);
- labs.forEach((v,i)=>optical(v,x,y+rowPad+rowLine/2+i*rowLine,20,ink));
- ls.forEach((v,i)=>{if(val||!exporting)optical(v,x+labelW,y+rowPad+rowLine/2+i*rowLine,px,val?ink:'#a0a6ac')});
+ const intro=k==='about',lh=intro?32*scale:rowLine,pad=intro?13*scale:rowPad;
+ let val=value(k),ls=wrap(val||'클릭하여 입력',w-labelW-(intro?20:8),px),labs=wrap(label,labelW-8,20);
+ let n=Math.max(labs.length,ls.length,1),h=Math.max(rowMin,n*lh+2*pad);
+ labs.forEach((v,i)=>optical(v,x,y+pad+lh/2+i*lh,20,ink));
+ ls.forEach((v,i)=>{if(val||!exporting)optical(v,x+labelW,y+pad+lh/2+i*lh,px,val?ink:'#a0a6ac')});
  if(rule)line(x,y+h-1,w);hit(x,y,w,h,{type:'field',key:k,label});return h;
 }
 function credit(k,x,y,w){let obj=norm(k==='avatar'?s.avatar:s.photos[k]), t=obj?.credit?.trim();if(!obj?.src||!t)return 0;let ls=wrap('출처 / '+t,w,16),lh=21*scale;ls.forEach((v,i)=>tx(v,x+w,y+5+i*lh,16,muted,'body','right'));return 7+ls.length*lh}
@@ -117,7 +118,7 @@ if(metadata){ly=Math.max(ly,top+avW+avCredit)+8;let ml=wrap(metadata,sep-x1-25,1
 let ry=top;ry+=checkGroup('spoilers','스포일러',xr,ry,rw);
 ry+=checkGroup('fan','덕질 성향',xr,ry,rw);
 ry+=checkGroup('social','교류 성향',xr,ry,rw);
-ry+=row('about','자기소개',xr,ry,rw,140,!!s.interaction,23);
+ry+=row('about','자기소개',xr,ry,rw,140,!!s.interaction,18);
 if(s.interaction)ry+=row('interaction','교류 메모',xr,ry,rw,140,false,20);
 
 s.customFields.forEach((f,i)=>{ry+=row('custom:'+i,f.label,xr,ry,rw,140,false,20)});
